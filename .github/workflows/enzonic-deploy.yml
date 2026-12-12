@@ -1,0 +1,22 @@
+name: Deploy to Enzonic
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy to Enzonic
+        uses: enzonic/deploy-action@v1
+        id: enzonic
+        with:
+          token: ${{ secrets.ENZONIC_TOKEN }}
+          project: nextchat
+
+      - name: Show deployment URL
+        run: echo "Live at ${{ steps.enzonic.outputs.url }}"
